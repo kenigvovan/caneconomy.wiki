@@ -14,5 +14,3 @@ C&N Economy is an economy mod for Vintage Story. It adds money to the server: pl
 - [Admin Window](Admin-Window): the in-game settings window.
 - [Configuration](Configuration): all settings.
 
-**Help**
-- [FAQ](FAQ): common problems and answers.
