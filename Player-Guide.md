@@ -1,32 +1,72 @@
 # Player Guide
 
-Your account is created automatically when you first join the server.
+When you join the server for the first time, you get a money account automatically. Your money is stored on the server, so you can't lose it on death and nobody can steal it.
 
-> These commands exist only when the server uses the `VIRTUAL_MONEY` economy (the default). On servers using `REAL_MONEY`, money is physical coins in chests and is handled by other mods; ask your admin.
+To put money in, you deposit **coins**: items that the server admins have chosen to be money. To get coins back, you withdraw.
 
 ## Commands
 
-| Command | Description |
+| Command | What it does |
 |---|---|
-| `/balance` | Show your balance. |
-| `/pay <player> <amount>` | Send money to another player. Amount is a whole number above 0. |
-| `/deposit` | Turn the coin stack in your **active hotbar slot** into balance. |
-| `/withdraw <amount>` | Turn balance into coin items. |
+| `/balance` | Shows how much money you have. |
+| `/pay <player> <amount>` | Sends money to another player. |
+| `/deposit` | Turns the coins in your hand into money on your account. |
+| `/withdraw <amount>` | Takes money from your account and gives you coins. |
 
-## Notes
+## Check your balance
 
-- `/pay`: use the recipient's exact player name (case-sensitive). They must have joined the server at least once.
-- `/deposit`: takes the **whole stack** you are holding. If the item is not a coin, nothing happens (`No money in the hand`).
-- `/withdraw`: gives the largest coins first. If your inventory is full, coins drop at your feet.
-- Which items are coins is decided by the server admins.
-- The server may limit the maximum balance. Payments and deposits that exceed it are refused.
+```
+/balance
+```
+```
+Balance: 150
+```
+
+## Pay another player
+
+```
+/pay Steve 25
+```
+```
+Successfully paid 25 to Steve
+```
+
+- Type the player's name **exactly**, including capital letters.
+- The player must have joined the server at least once.
+- The amount must be a whole number above 0.
+
+## Deposit coins
+
+1. Pick the coin stack in your hotbar so you are holding it.
+2. Type `/deposit`.
+
+```
+/deposit
+```
+```
+120 added to account
+```
+
+The **whole stack** in your hand is deposited. To deposit several stacks, select each one and run `/deposit` again.
+
+## Withdraw coins
+
+```
+/withdraw 75
+```
+```
+Withdrawn 75 from account
+```
+
+You get the largest coins first, so you carry as few items as possible. If your inventory is full, the coins drop at your feet.
 
 ## Messages
 
-| Message | Meaning |
+| Message | What it means |
 |---|---|
-| `Not enough money` | Your balance is too low. |
-| `Need number greater than 0` | Amount must be positive. |
-| `Deposit failed` | Recipient not found or can't receive the money. |
-| `Account not found` | You have no account. Rejoin or ask an admin. |
-| `No money in the hand` | The held item is not a coin. |
+| `Not enough money` | You don't have that much money. |
+| `Need number greater than 0` | The amount must be above 0. |
+| `Deposit failed` | The player name is wrong, or that player can't receive more money. |
+| `No money in the hand` | The item you are holding is not a coin. |
+| `Account not found` | Your account is missing. Rejoin the server; if it continues, tell an admin. |
+
