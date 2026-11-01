@@ -1,55 +1,61 @@
 # Coins
 
-Coins are normal items that CanEconomy treats as money. Each coin has a value. `/deposit` turns coin stacks into balance, `/withdraw` turns balance into coins (largest value first). In the `REAL_MONEY` handler, the coins inside a chest are the balance.
+Coins are ordinary items that you mark as money and give a value. Players deposit them to get money and receive them when they withdraw.
 
-There are two ways to define coins.
+There are two ways to set up coins. Only one is active at a time, chosen by `EXTENDED_COINS_VALUES_TO_CODE_ENABLED`.
 
-## Simple mode (default)
+| | Simple list (`false`, default) | Extended list (`true`) |
+|---|---|---|
+| Where you set it | Config file only | In game: command or Admin Window |
+| How an item is recognized | By item code | By item code and attributes |
 
-`EXTENDED_COINS_VALUES_TO_CODE_ENABLED` is `false`. Coins come from `COINS_VALUES_TO_CODE` in `caneconomy.json`, a map of value to item code:
+## Simple list
+
+Coins are listed in `COINS_VALUES_TO_CODE` in the config file as value and item code. By default there is one coin, the **rusty gear**, worth 1. You can add your own:
 
 ```json
 "COINS_VALUES_TO_CODE": {
-  "1": "gear-rusty"
+  "1": "gear-rusty",
+  "10": "gear-temporal"
 }
 ```
 
-The default is a single coin: a rusty gear worth 1. The code is searched among all items and the first match is used. Attributes are not checked in this mode.
+After editing the file, run `/caneco reload`. Every item with that code counts as the coin.
 
-## Extended mode
+## Extended list
 
-Set `EXTENDED_COINS_VALUES_TO_CODE_ENABLED` to `true`. Coins now come from `EXTENDED_COINS_VALUES_TO_CODE_PUBLIC`, which you normally manage in game:
+1. Turn it on:
+   ```
+   /caneco config set EXTENDED_COINS_VALUES_TO_CODE_ENABLED true
+   ```
+   From now on the simple list is **not** used, including the rusty gear. Add the coins you want again.
+2. Hold the item in your hand.
+3. Run `/caneco coin addhand <value>`, or use **Add coin from hand** in the [Admin Window](Admin-Window).
 
-1. Hold the item in your active hotbar slot.
-2. Run `/caneco coin addhand <value>`, or use **Add coin from hand** in the [Admin GUI](Admin-GUI).
+The mod saves the item code and the item's attributes (if it has any). An item is accepted as this coin if it has the same code and **all** the saved attributes.
 
-The item's code and attributes are both stored. Two items with the same code but different attributes can be different coins. When a player deposits, the stack must carry every attribute of the coin. Perish timers (`transitionstate`) are ignored, so spoiling items still match.
+So a coin added from a plain item with no attributes accepts **every** item with that code. If you want a marked item (for example, one with a custom name from another mod) to be a separate, more valuable coin, give it a higher value than the plain one: the mod checks coins from the most valuable down.
 
-Example of the file:
+## Change or remove a coin
 
-```json
-"EXTENDED_COINS_VALUES_TO_CODE_ENABLED": true,
-"EXTENDED_COINS_VALUES_TO_CODE_PUBLIC": [
-  { "CoinValue": 1,  "CollectibleCode": "game:gear-rusty",    "CoinAttributesStr": "{}" },
-  { "CoinValue": 10, "CollectibleCode": "game:gear-temporal", "CoinAttributesStr": "{}" }
-]
-```
-
-`CoinAttributesStr` is a JSON string of required attributes (`{}` means none). If it is not valid JSON, the coin is shown as invalid and skipped. After hand-editing the file, run `/caneco reload`.
+- **Change the value:** hold the same item and run `/caneco coin addhand <new value>`.
+- **Remove:** `/caneco coin remove <itemcode>` (removes all coins with that code), or the **Remove** button in the [Admin Window](Admin-Window) (removes just that one).
+- **See active coins:** `/caneco coin list`.
 
 ## Coin status
 
-| Status | Meaning |
+The [Admin Window](Admin-Window) shows a status for every coin:
+
+| Status | What to do |
 |---|---|
-| Active | The coin works. |
-| Inactive: item not found | The item does not exist (mod not installed, or the code is a block, not an item). |
-| Inactive: invalid attributes JSON | `CoinAttributesStr` is not valid JSON. |
-| Inactive: `EXTENDED_COINS_VALUES_TO_CODE_ENABLED` is off | Extended mode is disabled. |
+| Active | Nothing, it works. |
+| Item not found | The item doesn't exist on the server. Check that its mod is installed. Blocks can't be coins. |
+| Invalid attributes JSON | The coin was edited wrongly in the config file. Remove it and add it again from your hand. |
+| EXTENDED_COINS_VALUES_TO_CODE_ENABLED is off | Turn extended coins on. |
 
 ## Tips
 
-- Always have a coin worth 1. `/withdraw` pays greedily and the full amount is charged, so a remainder smaller than your smallest coin is lost. With only a 10 coin, `/withdraw 25` costs 25 but gives 20.
-- Use values that divide nicely: 1, 10, 100.
-- Removing a coin does not delete existing items from the world. They just stop being accepted.
-- Changing a coin's value immediately changes the worth of all existing copies.
-- Only items can be coins, not blocks.
+- **Always have a coin worth 1.** When players withdraw, the full amount is taken from their account, but anything smaller than your smallest coin can't be paid out and is lost. Example: with only a 10 coin, `/withdraw 25` takes 25 and gives 20.
+- Pick simple values like 1, 10, 100.
+- Changing a coin's value instantly changes what all existing coins of that kind are worth.
+- Removing a coin doesn't delete the items players already have. They just can't be deposited anymore.
