@@ -26,9 +26,9 @@ If you are not sure, keep `VIRTUAL_MONEY`.
 
 ## First setup (VIRTUAL_MONEY)
 
-By default the only coin is the **rusty gear**, worth 1. To use your own coins:
+By default the only coin is the **rusty gear**, worth 1. You can list other items in the config file (see [Coins](Coins#simple-list)), or set coins up in game:
 
-1. Turn on extended coins:
+1. Turn on the extended coin list (this replaces the default list, including the rusty gear):
    ```
    /caneco config set EXTENDED_COINS_VALUES_TO_CODE_ENABLED true
    ```
